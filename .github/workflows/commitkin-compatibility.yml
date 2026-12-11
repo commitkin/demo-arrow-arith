@@ -1,0 +1,60 @@
+name: Commitkin compatibility
+run-name: Commitkin ${{ inputs.execution }}
+on:
+  workflow_dispatch:
+    inputs:
+      execution:
+        description: Commitkin execution ID
+        required: true
+        type: string
+permissions: {}
+jobs:
+  downstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      id-token: write
+    env:
+      COMMITKIN_URL: https://app.commitkin.com
+      EXECUTION_ID: ${{ inputs.execution }}
+      COMMITKIN_NPM_IMAGE: node:26-bookworm
+      COMMITKIN_NPM_PREPARED: "false"
+      COMMITKIN_NPM_POSTGRES: ""
+      COMMITKIN_NPM_SETUP: ""
+      COMMITKIN_NPM_BUILD_SETUP: ""
+      COMMITKIN_PYTHON_IMAGE: ghcr.io/astral-sh/uv:python3.14-bookworm-slim
+      COMMITKIN_PYTHON_PREPARED: "false"
+      COMMITKIN_PYTHON_POSTGRES: ""
+      COMMITKIN_PYTHON_SETUP: ""
+      COMMITKIN_PYTHON_BUILD_SETUP: ""
+      COMMITKIN_PHP_IMAGE: composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
+      COMMITKIN_PHP_PREPARED: "false"
+      COMMITKIN_PHP_POSTGRES: ""
+      COMMITKIN_PHP_SETUP: ""
+      COMMITKIN_PHP_BUILD_SETUP: ""
+      COMMITKIN_GO_IMAGE: golang:1.27.4-bookworm
+      COMMITKIN_GO_PREPARED: "false"
+      COMMITKIN_GO_POSTGRES: ""
+      COMMITKIN_GO_SETUP: ""
+      COMMITKIN_GO_BUILD_SETUP: ""
+      COMMITKIN_RUST_IMAGE: rust:1.100.1-bookworm@sha256:544d4010f765adba2f996d292a7c7e17ba6e980e9e55752568d861fa292bd601
+      COMMITKIN_RUST_PREPARED: "false"
+      COMMITKIN_RUST_POSTGRES: ""
+      COMMITKIN_RUST_SETUP: ""
+      COMMITKIN_RUST_BUILD_SETUP: ""
+      COMMITKIN_RUBYGEMS_IMAGE: ruby:4.0.10-bookworm
+      COMMITKIN_RUBYGEMS_PREPARED: "false"
+      COMMITKIN_RUBYGEMS_POSTGRES: ""
+      COMMITKIN_RUBYGEMS_SETUP: ""
+      COMMITKIN_RUBYGEMS_BUILD_SETUP: ""
+      COMMITKIN_BINARY_SHA256: fff37746cbbbe86f85a6caa58499daed44b7509e4028b9d0d69591384cf9d093
+    steps:
+      - name: Run downstream tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsS "$COMMITKIN_URL/runner/releases/$COMMITKIN_BINARY_SHA256/commitkin-linux-amd64" -o commitkin
+          echo "$COMMITKIN_BINARY_SHA256  commitkin" | sha256sum --check
+          chmod +x commitkin
+          ./commitkin ci
