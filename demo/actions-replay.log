@@ -1,0 +1,73 @@
+GitHub Actions manual Cargo reproduction
+https://github.com/commitkin/demo-arrow-arith/actions/runs/48777901621/job/149958471066
+
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+x86_64
+
+base
+COMMITKIN_PACKAGE {"artifact": "589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956", "installed": "589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.39"}
+COMMITKIN_RESULTS {"passed": 181, "failures": []}
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+rustc arrow_arith from /work exit 0
+  --extern chrono=/tmp/commitkin-rust-tests-18nz_rvh/debug/build/chrono/20631cff6616d0bc/out/libchrono-20631cff6616d0bc.rlib
+rustc chrono from /tmp/commitkin-crate exit 0
+
+candidate-1
+COMMITKIN_PACKAGE {"artifact": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "installed": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.39"}
+cargo | error[E0034]: multiple applicable items in scope
+cargo |    --> src/temporal.rs:92:36
+cargo |     |                                    ^^^^^^^ multiple `quarter` found
+cargo | note: candidate #1 is defined in the trait `ChronoDateExt`
+cargo | note: candidate #2 is defined in the trait `Datelike`
+cargo | help: disambiguate the method for candidate #1
+cargo | help: disambiguate the method for candidate #2
+cargo | For more information about this error, try `rustc --explain E0034`.
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"]}
+rustc chrono from /tmp/commitkin-crate exit 0
+rustc arrow_arith from /work exit 1
+  --extern chrono=/tmp/commitkin-rust-tests-yh10t_xd/debug/build/chrono/20631cff6616d0bc/out/libchrono-20631cff6616d0bc.rlib
+
+candidate-2
+COMMITKIN_PACKAGE {"artifact": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "installed": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.39"}
+cargo | error[E0034]: multiple applicable items in scope
+cargo |    --> src/temporal.rs:92:36
+cargo |     |                                    ^^^^^^^ multiple `quarter` found
+cargo | note: candidate #1 is defined in the trait `ChronoDateExt`
+cargo | note: candidate #2 is defined in the trait `Datelike`
+cargo | help: disambiguate the method for candidate #1
+cargo | help: disambiguate the method for candidate #2
+cargo | For more information about this error, try `rustc --explain E0034`.
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"]}
+rustc chrono from /tmp/commitkin-crate exit 0
+rustc arrow_arith from /work exit 1
+  --extern chrono=/tmp/commitkin-rust-tests-a_9n3ocd/debug/build/chrono/20631cff6616d0bc/out/libchrono-20631cff6616d0bc.rlib
+
+release-before-fix
+COMMITKIN_PACKAGE {"artifact": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c", "installed": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.40"}
+cargo | error[E0034]: multiple applicable items in scope
+cargo |    --> src/temporal.rs:92:36
+cargo |     |                                    ^^^^^^^ multiple `quarter` found
+cargo | note: candidate #1 is defined in the trait `ChronoDateExt`
+cargo | note: candidate #2 is defined in the trait `Datelike`
+cargo | help: disambiguate the method for candidate #1
+cargo | help: disambiguate the method for candidate #2
+cargo | For more information about this error, try `rustc --explain E0034`.
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"]}
+rustc arrow_arith from /work exit 1
+  --extern chrono=/tmp/commitkin-rust-tests-o9bxapri/debug/build/chrono/b838244f09c9e30b/out/libchrono-b838244f09c9e30b.rlib
+rustc chrono from /tmp/commitkin-crate exit 0
+
+release-after-fix
+COMMITKIN_PACKAGE {"artifact": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c", "installed": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.40"}
+COMMITKIN_RESULTS {"passed": 181, "failures": []}
+rustc arrow_arith from /work exit 0
+  --extern chrono=/tmp/commitkin-rust-tests-syrrjo6b/debug/build/chrono/b838244f09c9e30b/out/libchrono-b838244f09c9e30b.rlib
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+rustc chrono from /tmp/commitkin-crate exit 0
