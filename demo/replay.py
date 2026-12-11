@@ -18,6 +18,26 @@ RELEASE_SHA = "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c"
 DRIVER_SHA = "b9c6ab6a5e378b97ebc97d79caf216c95e2244d45de1a04589aec2869e5ffbe1"
 ARROW_SHA = "64656a1e0b13ca766f8440752e9a93e11014eec7b67909986f83ed0ab1fe37b8"
 
+# The production driver stores libtest stdout in its per-attempt event directory.
+# Preserve it in the public local log before Docker removes the container.
+CAPTURE = """import json
+from pathlib import Path
+import subprocess
+import sys
+
+status = subprocess.run([sys.executable, "/cargo_suite.py", "test", "Cargo.lock", "chrono"]).returncode
+for event_file in sorted(Path("/tmp/commitkin-rust-events").glob("*")):
+    event = json.loads(event_file.read_text())
+    if event["kind"] == "test":
+        print(event["output"], end="")
+    elif event["kind"] == "compile" and event["name"] in {"chrono", "arrow_arith"}:
+        print("rustc", event["name"], "from", event["manifest"], "exit", event["status"])
+        for path in event["externs"]:
+            if Path(path).name.startswith("libchrono-"):
+                print("  --extern chrono=" + path)
+sys.exit(status)
+"""
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -106,7 +126,7 @@ def replay(work, logs, cache):
     records = {}
     for name, source, crate, passes in cases:
         output = run(name, [f"{source}:/inputs/source.tar:ro", f"{crate}:/inputs/change.crate:ro"],
-                     [*suite, "test", "Cargo.lock", "chrono"], expected=0 if passes else 1)
+                     ["python3", "-c", CAPTURE], expected=0 if passes else 1)
         def marker(prefix):
             return json.loads(next(s[len(prefix):] for s in output.splitlines() if s.startswith(prefix)))
         package = marker("COMMITKIN_PACKAGE ")

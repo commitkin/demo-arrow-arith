@@ -1,0 +1,27 @@
+name: Reproduce the historical Cargo results
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Run the pinned replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir source
+          curl -fsSL --retry 3 "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" |
+            tar -xz -C source --strip-components=1
+          python3 source/demo/replay.py "$RUNNER_TEMP/results"
+      - name: Show Cargo observations
+        if: always()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for log in "$RUNNER_TEMP"/results/*; do
+            echo "::group::${log##*/}"
+            cat "$log"
+            echo "::endgroup::"
+          done
