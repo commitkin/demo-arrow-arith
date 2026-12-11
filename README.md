@@ -21,6 +21,8 @@ Commitkin's Cargo driver ran the existing `cargo test --lib` suite from the publ
 
 Both PR commits declare version **0.4.39**. Arrow's fix removed its two quarter methods and raised the Chrono minimum from 0.4.34 to **0.4.40**. The control applies the upstream Rust hunks to the published crate and the matching dependency change to Cargo's normalized manifest. It uses the real 0.4.40 archive on both sides of the Arrow fix. [Upstream fix commit](https://github.com/apache/arrow-rs/commit/01ea073ab94bfed410f4848514e77b2442b93ad9) · [Patch](demo/arrow-7198.diff)
 
+A [local macOS Cargo replay](demo/local-cargo.log) independently matched all five outcomes using rustc 1.100.1, the same crate archives, and a fresh build directory for each attempt on `aarch64-apple-darwin`.
+
 ## Reproduce
 
 With Python 3.12+, Docker configured for Linux amd64, curl and patch, run these commands from a clone of this repository.

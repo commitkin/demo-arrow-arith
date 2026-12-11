@@ -1,0 +1,50 @@
+Local macOS Cargo replay
+Command: cargo test --frozen --target aarch64-apple-darwin --lib (with the selected Chrono package as a Cargo path patch)
+Each case compiled in its own target directory.
+
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+
+base
+selected Chrono 0.4.39
+crate SHA-256 589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956
+Cargo exit 0
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+candidate-1
+selected Chrono 0.4.39
+crate SHA-256 bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46
+Cargo exit 101
+error[E0034]: multiple applicable items in scope
+   --> src/temporal.rs:92:36
+note: candidate #1 is defined in the trait `ChronoDateExt`
+note: candidate #2 is defined in the trait `Datelike`
+
+candidate-2
+selected Chrono 0.4.39
+crate SHA-256 bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46
+Cargo exit 101
+error[E0034]: multiple applicable items in scope
+   --> src/temporal.rs:92:36
+note: candidate #1 is defined in the trait `ChronoDateExt`
+note: candidate #2 is defined in the trait `Datelike`
+
+release-before-fix
+selected Chrono 0.4.40
+crate SHA-256 1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c
+Cargo exit 101
+error[E0034]: multiple applicable items in scope
+   --> src/temporal.rs:92:36
+note: candidate #1 is defined in the trait `ChronoDateExt`
+note: candidate #2 is defined in the trait `Datelike`
+
+release-after-fix
+selected Chrono 0.4.40
+crate SHA-256 1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c
+Cargo exit 0
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
