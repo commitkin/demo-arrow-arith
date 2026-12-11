@@ -2,6 +2,8 @@
 
 [Chrono PR 1666](https://github.com/chronotope/chrono/pull/1666) added `Datelike::quarter()` and the `%q` date format. Apache Arrow's arithmetic crate already called `d.quarter()` through its own `ChronoDateExt` trait. With both methods in scope, the crate stopped compiling. [Arrow's incident report](https://github.com/apache/arrow-rs/issues/7196) · [Commitkin demo PR](https://github.com/commitkin/demo-chrono/pull/1)
 
+[Download the one-page handout](demo/maintainer-demo.pdf)
+
 ## Production GitHub App check
 
 The [Commitkin App check](https://github.com/commitkin/demo-chrono/pull/1/checks?check_run_id=149968725161) concluded **failure** on demo PR head `7c3d76b`. App ID `2043789` reported a downstream regression. Its [downstream Actions job](https://github.com/commitkin/demo-arrow-arith/actions/runs/48780899521/job/149968749159) passed all 181 tests on the base, then recorded the same compiler error twice on GitHub's proposed merge. The production check page and the [compiler log excerpt](demo/production/cargo.log) can be read signed out. [Exact SHAs and package evidence](demo/production/check.json)
