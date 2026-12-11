@@ -1,0 +1,34 @@
+Unable to find image 'rust:1.100.1-bookworm@sha256:544d4010f765adba2f996d292a7c7e17ba6e980e9e55752568d861fa292bd601' locally
+docker.io/library/rust@sha256:544d4010f765adba2f996d292a7c7e17ba6e980e9e55752568d861fa292bd601: Pulling from library/rust
+1e6e7ca511b9: Pulling fs layer
+bdae095a5e19: Pulling fs layer
+db1d5603818e: Pulling fs layer
+61803e51d379: Pulling fs layer
+288ecf7056b6: Pulling fs layer
+61803e51d379: Waiting
+288ecf7056b6: Waiting
+bdae095a5e19: Verifying Checksum
+bdae095a5e19: Download complete
+1e6e7ca511b9: Verifying Checksum
+1e6e7ca511b9: Download complete
+db1d5603818e: Download complete
+61803e51d379: Verifying Checksum
+61803e51d379: Download complete
+288ecf7056b6: Verifying Checksum
+288ecf7056b6: Download complete
+1e6e7ca511b9: Pull complete
+bdae095a5e19: Pull complete
+db1d5603818e: Pull complete
+61803e51d379: Pull complete
+288ecf7056b6: Pull complete
+Digest: sha256:544d4010f765adba2f996d292a7c7e17ba6e980e9e55752568d861fa292bd601
+Status: Downloaded newer image for rust@sha256:544d4010f765adba2f996d292a7c7e17ba6e980e9e55752568d861fa292bd601
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+x86_64

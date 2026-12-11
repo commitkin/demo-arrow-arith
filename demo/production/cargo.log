@@ -1,0 +1,69 @@
+COMMITKIN_PACKAGE {"artifact": "589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956", "installed": "589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.39"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"passed": 181, "failures": []}
+COMMITKIN_PACKAGE {"artifact": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "installed": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.39"}
+COMMITKIN_TEST_START
+cargo | error[E0034]: multiple applicable items in scope
+cargo |    --> src/temporal.rs:92:36
+cargo |     |
+cargo |  92 |         DatePart::Quarter => |d| d.quarter() as i32,
+cargo |     |                                    ^^^^^^^ multiple `quarter` found
+cargo |     |
+cargo | note: candidate #1 is defined in the trait `ChronoDateExt`
+cargo |    --> src/temporal.rs:638:5
+cargo |     |
+cargo | 638 |     fn quarter(&self) -> u32;
+cargo |     |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+cargo | note: candidate #2 is defined in the trait `Datelike`
+cargo |    --> /tmp/commitkin-crate/src/traits.rs:47:5
+cargo |     |
+cargo |  47 |     fn quarter(&self) -> u32 {
+cargo |     |     ^^^^^^^^^^^^^^^^^^^^^^^^
+cargo | help: disambiguate the method for candidate #1
+cargo |     |
+cargo |  92 -         DatePart::Quarter => |d| d.quarter() as i32,
+cargo |  92 +         DatePart::Quarter => |d| ChronoDateExt::quarter(&d) as i32,
+cargo |     |
+cargo | help: disambiguate the method for candidate #2
+cargo |     |
+cargo |  92 -         DatePart::Quarter => |d| d.quarter() as i32,
+cargo |  92 +         DatePart::Quarter => |d| Datelike::quarter(&d) as i32,
+cargo |     |
+cargo | 
+cargo | For more information about this error, try `rustc --explain E0034`.
+cargo | warning: `arrow-arith` (lib test) generated 1 warning (1 duplicate)
+cargo | error: could not compile `arrow-arith` (lib test) due to 1 previous error; 1 warning emitted
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"]}
+COMMITKIN_PACKAGE {"artifact": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "installed": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46", "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7", "selected_version": "0.4.39"}
+COMMITKIN_TEST_START
+cargo | error[E0034]: multiple applicable items in scope
+cargo |    --> src/temporal.rs:92:36
+cargo |     |
+cargo |  92 |         DatePart::Quarter => |d| d.quarter() as i32,
+cargo |     |                                    ^^^^^^^ multiple `quarter` found
+cargo |     |
+cargo | note: candidate #1 is defined in the trait `ChronoDateExt`
+cargo |    --> src/temporal.rs:638:5
+cargo |     |
+cargo | 638 |     fn quarter(&self) -> u32;
+cargo |     |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+cargo | note: candidate #2 is defined in the trait `Datelike`
+cargo |    --> /tmp/commitkin-crate/src/traits.rs:47:5
+cargo |     |
+cargo |  47 |     fn quarter(&self) -> u32 {
+cargo |     |     ^^^^^^^^^^^^^^^^^^^^^^^^
+cargo | help: disambiguate the method for candidate #1
+cargo |     |
+cargo |  92 -         DatePart::Quarter => |d| d.quarter() as i32,
+cargo |  92 +         DatePart::Quarter => |d| ChronoDateExt::quarter(&d) as i32,
+cargo |     |
+cargo | help: disambiguate the method for candidate #2
+cargo |     |
+cargo |  92 -         DatePart::Quarter => |d| d.quarter() as i32,
+cargo |  92 +         DatePart::Quarter => |d| Datelike::quarter(&d) as i32,
+cargo |     |
+cargo | 
+cargo | For more information about this error, try `rustc --explain E0034`.
+cargo | warning: `arrow-arith` (lib test) generated 1 warning (1 duplicate)
+cargo | error: could not compile `arrow-arith` (lib test) due to 1 previous error; 1 warning emitted
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"]}

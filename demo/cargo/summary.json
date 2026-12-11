@@ -1,0 +1,68 @@
+{
+  "base": {
+    "package": {
+      "artifact": "589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956",
+      "installed": "589d4a40c6b9e9fe2dbe11d85659cc08e663e4f6387434b4c3130714b309b956",
+      "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7",
+      "selected_version": "0.4.39"
+    },
+    "result": {
+      "passed": 181,
+      "failures": []
+    }
+  },
+  "candidate-1": {
+    "package": {
+      "artifact": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46",
+      "installed": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46",
+      "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7",
+      "selected_version": "0.4.39"
+    },
+    "result": {
+      "passed": 0,
+      "failures": [
+        "Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"
+      ]
+    }
+  },
+  "candidate-2": {
+    "package": {
+      "artifact": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46",
+      "installed": "bb33455bf80fe9597550aefc20e070df75392ab28e96ec5f45c364baaef3fa46",
+      "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7",
+      "selected_version": "0.4.39"
+    },
+    "result": {
+      "passed": 0,
+      "failures": [
+        "Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"
+      ]
+    }
+  },
+  "release-before-fix": {
+    "package": {
+      "artifact": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c",
+      "installed": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c",
+      "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7",
+      "selected_version": "0.4.40"
+    },
+    "result": {
+      "passed": 0,
+      "failures": [
+        "Downstream build failed \u00b7 arrow_arith \u00b7 src/temporal.rs:92:36: E0034 multiple applicable items in scope"
+      ]
+    }
+  },
+  "release-after-fix": {
+    "package": {
+      "artifact": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c",
+      "installed": "1a7964611d71df112cb1730f2ee67324fcf4d0fc6606acbbe9bfe06df124637c",
+      "dependencies": "64c23d46fea4b5dfce04e425300a8cc6f5c0e780c710c2fdf47b56d068b2efe7",
+      "selected_version": "0.4.40"
+    },
+    "result": {
+      "passed": 181,
+      "failures": []
+    }
+  }
+}
